@@ -1481,19 +1481,25 @@ def deck_pitch_deck(ctx: RunCtx) -> dict | None:
 
 def splat_info_inspect(ctx: RunCtx) -> dict | None:
     """SplatCraft Demo 1: 3D Gaussian Splat inspection and bounds extraction."""
-    ctx.do(["recipe", "info", "--out", str(ctx.run_dir.parent)])
+    ctx.do(["recipe", "info", "--out", str(ctx.run_dir)])
     return None
 
 
 def splat_convert_spz(ctx: RunCtx) -> dict | None:
     """SplatCraft Demo 2: Compact SPZ format compression."""
-    ctx.do(["recipe", "convert", "--out", str(ctx.run_dir.parent)])
+    ctx.do(["recipe", "convert", "--out", str(ctx.run_dir)])
     return None
 
 
 def splat_collider_extract(ctx: RunCtx) -> dict | None:
     """SplatCraft Demo 3: Binary GLB collider extraction for gamecraft."""
-    ctx.do(["recipe", "collider", "--out", str(ctx.run_dir.parent)])
+    ctx.do(["recipe", "collider", "--out", str(ctx.run_dir)])
+    return None
+
+
+def splat_recolor_grey(ctx: RunCtx) -> dict | None:
+    """SplatCraft Demo 4: grey splat recolor plus texturecraft bridge."""
+    ctx.do(["recipe", "recolor", "--out", str(ctx.run_dir)])
     return None
 
 
@@ -3074,6 +3080,7 @@ RECIPES: dict[tuple[str, str], Callable[[RunCtx], dict | None]] = {
     ("splat", "info-inspect"): splat_info_inspect,
     ("splat", "convert-spz"): splat_convert_spz,
     ("splat", "collider-extract"): splat_collider_extract,
+    ("splat", "recolor-grey"): splat_recolor_grey,
     ("database", "store-health"): database_store_health,
     ("database", "backup-roundtrip"): database_backup_roundtrip,
     ("database", "schema-diff"): database_schema_diff,
