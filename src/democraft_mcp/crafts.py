@@ -511,10 +511,11 @@ class CraftApp:
     gaps: tuple[str, ...] = ()
     family: str = "core"  # core (Storytold ArtCraft) | community (third-party members)
     maker: str = "Storytold"
+    install_dir: str = ""  # Program Files folder when it differs from name
 
     @property
     def cli_path(self) -> Path:
-        pf = PROGRAM_FILES / self.name / self.cli
+        pf = PROGRAM_FILES / (self.install_dir or self.name) / self.cli
         if pf.is_file():
             return pf
         repo_base = Path(r"D:\Dev\repos")
@@ -1096,6 +1097,7 @@ APPS: tuple[CraftApp, ...] = (
         ),
         family="community",
         maker="Storytold",
+        install_dir="Craft Anything",
     ),
     CraftApp(
         "database",
@@ -1693,6 +1695,16 @@ APPS: tuple[CraftApp, ...] = (
                 "cli",
                 live=True,
                 added="2026-11-04",
+            ),
+            Demo(
+                "recolor-grey",
+                "Demo 4: Grey splat recolor and texturecraft bridge",
+                "Tints a synthetic grey scene with the ghibli recipe and writes the "
+                "texturecraft bridge JSON beside the recolored ply.",
+                "",
+                "cli",
+                live=True,
+                added="2026-11-13",
             ),
         ),
         family="community",
